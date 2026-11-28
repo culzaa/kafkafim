@@ -7,13 +7,13 @@ ARG JAR_FILE=target/*.jar
 # ecosystem bumps the tag and digest together. Keep the two image references identical.
 
 # Extraction output is platform-independent: run it natively instead of under QEMU.
-FROM --platform=$BUILDPLATFORM eclipse-temurin:27-jre@sha256:acfb350b50e707addf3dcbb47f7052d1882d1e5f1670ce838a9c7838d82d4fe5 AS extract
+FROM --platform=$BUILDPLATFORM eclipse-temurin:27-jre@sha256:8f8cfda6393f63a029dbe83ceda4c19a31d268184662e96d9641f57afdaf870b AS extract
 WORKDIR /build
 ARG JAR_FILE
 COPY ${JAR_FILE} application.jar
 RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
 
-FROM eclipse-temurin:27-jre@sha256:acfb350b50e707addf3dcbb47f7052d1882d1e5f1670ce838a9c7838d82d4fe5
+FROM eclipse-temurin:27-jre@sha256:8f8cfda6393f63a029dbe83ceda4c19a31d268184662e96d9641f57afdaf870b
 LABEL org.opencontainers.image.source="https://github.com/culzaa/kafkafim" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="kafkafim" \
